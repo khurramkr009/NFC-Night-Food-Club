@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🐓 NFC | Night Food Club — Order Online</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="application-name" content="NFC Night Food Club"><meta name="apple-mobile-web-app-title" content="NFC Night Food Club"><meta name="theme-color" content="#17110d"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><style>body{margin:0;background:#17100e;color:white;font:16px system-ui}header{background:#bf1021;padding:18px;font-weight:800}main{max-width:850px;margin:auto;padding:20px}.card{background:#30211c;padding:16px;border-radius:14px;margin:12px 0}button{background:#ffd12c;border:0;padding:11px;border-radius:9px;font-weight:bold;cursor:pointer;margin:3px}input,select{padding:11px;border-radius:8px;border:1px solid #777;background:#241916;color:white;max-width:95%}.muted{color:#c9b8b0}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.pill{color:#ffda5b}.hidden{display:none}label{display:block;margin:9px 0}h1{font-size:25px}small{color:#c9b8b0}
+:root{color-scheme:dark}main{max-width:1120px}header{position:sticky;top:0;z-index:10;box-shadow:0 4px 20px #0005}.card{border:1px solid #ffffff12}button:hover{filter:brightness(1.09)}button:focus-visible{outline:3px solid #fff}.navTabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.navTabs button{background:#49302a;color:#f9eae1}.navTabs button.active{background:#ffd12c;color:#1d140f}.tabPane.hidden{display:none}.summaryCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.summaryCards .card{margin:0}.summaryCards b{font-size:26px;color:#ffdb58}.menuTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.menuTools input{flex:1;min-width:160px}.menuTools button.active{background:#e69c12}.statusBadge{display:inline-block;padding:5px 10px;border-radius:999px;background:#60452c;color:#ffe69b}.flashNotice{border:2px solid #ffd12c!important;box-shadow:0 0 0 4px #ffd12c22}.help{font-size:13px}.actionRow{display:flex;gap:8px;flex-wrap:wrap}
+/* Fixed customer menu columns */
+#products .menuProduct{display:grid;grid-template-columns:minmax(0,1fr) 150px 95px;align-items:center;gap:14px;}
+#products .menuProduct .menuTitle{min-width:0;overflow-wrap:anywhere;}
+#products .menuProduct .menuPrice{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#products .menuProduct .menuAdd{justify-self:end;white-space:nowrap;}
+@media(max-width:540px){#products .menuProduct{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}#products .menuProduct .menuTitle{grid-column:1/-1}#products .menuProduct .menuPrice{text-align:left}#products .menuProduct .menuAdd{justify-self:end}}
+#adminBtn,#admin{display:none!important} main{max-width:760px}header{position:sticky;top:0;z-index:5}#products .card{display:grid;grid-template-columns:minmax(0,1fr) 110px 80px;align-items:center}button{min-height:44px} @media(max-width:600px){main{padding:12px}.menuTools{display:block}#menuSearch{width:100%;box-sizing:border-box}#categoryFilters{display:flex;overflow-x:auto;flex-wrap:nowrap}#categoryFilters button{white-space:nowrap}#products .card{grid-template-columns:minmax(0,1fr) 82px 72px;gap:5px;padding:12px}#products .card button{padding:9px 5px}input{box-sizing:border-box;max-width:100%;width:100%}} 
+
+:root{--yellow:#ffc928;--brown:#2c1b14;--black:#100d0b;--cream:#fff8e8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:#100d0b;color:#fff8e8;font-family:ui-sans-serif,system-ui,-apple-system,Arial,sans-serif;padding-bottom:88px}
+header{background:#17110d;border-bottom:1px solid #51402c;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 28px #0005}header .brandMark{background:var(--yellow);color:#1b130c;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:1000;letter-spacing:-2px}header .brandText{font-size:19px;font-weight:900;line-height:1.05}header .brandText small{display:block;font-size:11px;color:#d5bfa2;font-weight:500;letter-spacing:1px;margin-top:6px}main{max-width:1040px;padding:16px 16px 32px}#notice{font-size:12px;padding:8px 12px;margin:8px 0;background:#251b13;border:1px solid #594329;color:#e7d0a3}#menuBtn{display:none}#customer>h1,#customer>p.muted{display:none}
+.hero{background:linear-gradient(125deg,#422611 0%,#24170f 62%,#12100e 100%);border:1px solid #7c5021;border-radius:24px;min-height:215px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;position:relative}.hero:after{content:'';position:absolute;width:250px;height:250px;background:#e6a71d12;border-radius:50%;right:-70px;top:-100px}.heroCopy{z-index:1;max-width:410px}.hero .eyebrow{color:#ffd768;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(29px,5vw,48px);line-height:1.08;margin:12px 0}.hero h1 span{color:var(--yellow)}.hero p{color:#e7d5bf;font-size:13px}.hero button{margin-top:12px;background:var(--yellow);border-radius:12px;padding:13px 20px}.heroArt{font-size:clamp(78px,15vw,140px);filter:drop-shadow(0 18px 12px #0008);transform:rotate(-12deg);z-index:1}
+.sectionHeading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:26px 0 10px}.sectionHeading h2{font-size:22px;margin:0}.sectionHeading small{color:#d2bca2}.categoryShowcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.categoryTile{border:1px solid #57402b;background:#2a1d16;color:#fff8e8;border-radius:18px;padding:14px 5px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:12px}.categoryTile span{font-size:37px}.categoryTile:hover,.categoryTile:focus{border-color:var(--yellow)}
+#menuSearch{border-radius:13px;background:#2b2019;border:1px solid #654c31;padding:15px;width:100%;max-width:none}#categoryFilters{display:flex;gap:7px;overflow-x:auto;flex-wrap:nowrap;padding:6px 0 10px}#categoryFilters button{white-space:nowrap;background:#30221a;color:#e8d9c6;border:1px solid #55402d;border-radius:999px;padding:10px 16px}#categoryFilters button.active{background:var(--yellow);color:#21160b;border-color:var(--yellow)}.menuTools{display:block;margin-top:10px}
+#products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#products .menuProduct{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;gap:8px;min-height:190px;background:#281d16;border:1px solid #4d3927;border-radius:20px;padding:15px;margin:0}#products .menuProduct .menuTitle{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#products .menuProduct .menuTitle b{font-size:16px}#products .menuProduct .menuTitle small{display:block;margin-top:6px;color:#bba992}#products .foodEmoji{display:grid;place-items:center;flex:none;width:82px;height:82px;border-radius:16px;background:linear-gradient(145deg,#604021,#382719);font-size:43px}#products .foodEmoji img{width:80px;height:80px;object-fit:cover;border-radius:15px}#products .menuProduct .menuPrice{align-self:center;text-align:left;font-size:18px;color:#ffcf43;font-weight:900}#products .menuProduct .menuAdd{background:var(--yellow);color:#20160c;border-radius:12px;min-width:95px;justify-self:end}
+.orderCard{background:#261c16;border:1px solid #59432d;border-radius:22px;padding:18px;margin:24px 0}.orderCard h2{margin:0 0 15px}.orderCard input{background:#1c1612;border-color:#695039;width:100%;max-width:none}.orderCard label{font-size:13px;color:#d8c3a7}.orderCard #placeOrder{background:var(--yellow);padding:15px;width:100%;font-size:16px;border-radius:13px}.orderCard #cartTotal{font-size:18px;color:var(--yellow);font-weight:800}.orderCard .row button{min-width:40px}.trackingCard{margin-bottom:35px}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:space-around;background:#1c1510;border-top:1px solid #6a4b27;box-shadow:0 -10px 25px #0009;padding:8px max(10px,calc((100vw - 650px)/2)) max(9px,env(safe-area-inset-bottom))}.bottomNav button{flex:1;min-height:52px;background:transparent;color:#cbb89e;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px}.bottomNav button span{font-size:21px}.bottomNav button.active{color:var(--yellow);background:#3a2b1b}.bottomNav .count{background:var(--yellow);color:#1a130b;border-radius:99px;padding:1px 5px;font-size:10px}
+@media(max-width:650px){main{padding:12px}header{padding:12px}.hero{padding:20px;min-height:190px}.heroArt{font-size:76px}.hero h1{font-size:30px}.categoryTile{min-height:96px;padding:10px 2px}.categoryTile span{font-size:30px}#products{gap:9px}#products .menuProduct{min-height:208px;padding:11px;display:flex;flex-direction:column}#products .menuProduct .menuTitle{display:block;flex:1}#products .foodEmoji{height:72px;width:100%;margin-bottom:8px;font-size:35px}#products .foodEmoji img{width:100%;height:72px}#products .menuProduct .menuTitle b{font-size:13px}#products .menuProduct .menuPrice{font-size:15px;align-self:flex-start}#products .menuProduct .menuAdd{width:100%;min-height:38px} .sectionHeading h2{font-size:19px}}
+header .brandMark{background:transparent!important;padding:0!important;min-width:54px;display:flex;align-items:center;justify-content:center}
+/* NFC customer checkout and order confirmation screens */
+#checkoutAnchor.nfcCheckoutScreen{position:fixed!important;inset:0!important;z-index:9998!important;overflow-y:auto!important;margin:0!important;padding:26px max(18px,calc((100vw - 520px)/2)) 110px!important;border-radius:0!important;background:#17120e!important;box-sizing:border-box!important;display:block!important;}
+#checkoutAnchor.nfcCheckoutScreen h2{padding-top:38px}
+#nfcCheckoutBack{display:none;position:fixed;top:14px;left:18px;z-index:10000;background:#f4c436;color:#21170d;font-weight:800;padding:10px 15px;border-radius:12px;border:0}
+body.nfcCartOpen #nfcCheckoutBack{display:block}
+body.nfcCartOpen .bottomNav{z-index:10000}
+#nfcOrderSuccess{position:fixed;inset:0;z-index:10020;background:#17120e;color:#fff;overflow-y:auto;padding:clamp(25px,7vw,80px) 20px;box-sizing:border-box;text-align:center;display:none}
+#nfcOrderSuccess.nfcVisible{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#nfcOrderSuccess .nfcSuccessIcon{font-size:68px}
+#nfcOrderSuccess .nfcSuccessId{font-size:12px;overflow-wrap:anywhere;color:#d7c9b5;max-width:95vw}
+#nfcOrderSuccess button{max-width:360px;width:100%;padding:15px;border:0;border-radius:12px;background:#f4c436;color:#21170d;font-weight:800}
+#nfcOrderSuccess button.nfcSecondary{background:#49372a;color:#fff}
+#nfcCartHint{position:fixed;bottom:83px;right:15px;z-index:2000;border:0;border-radius:18px;padding:12px 18px;background:#f4c436;color:#21170d;font-weight:800;box-shadow:0 6px 20px #0006;display:none}
+#nfcCartHint.nfcVisible{display:block}
+#nfcAddedToast{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:145px;z-index:10010;max-width:90vw;background:#30271c;color:#fff;border:1px solid #f4c436;padding:11px 15px;border-radius:12px;text-align:center;font-weight:700;box-shadow:0 6px 22px #0009}#nfcAddedToast.nfcVisible{display:block}
+
+/* NFC reliable add-to-cart confirmation modal */
+.nfcPopupOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:11000;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.nfcPopupOverlay.nfcVisible{display:flex}
+.nfcPopupBox{width:min(100%,390px);background:#241b14;border:2px solid #f4c436;border-radius:24px;padding:26px 20px;text-align:center;color:#fff;box-shadow:0 18px 65px #000a;box-sizing:border-box}
+.nfcPopupTick{width:64px;height:64px;border-radius:50%;background:#f4c436;color:#1c140e;font-size:44px;font-weight:900;line-height:64px;margin:0 auto 12px}
+.nfcPopupBox h2{margin:6px 0 10px;color:#f4c436}.nfcPopupBox p{margin:8px 0}.nfcPopupHelp{font-size:13px;color:#c8b7a4}
+.nfcPopupBox button{display:block;width:100%;padding:15px;border:0;border-radius:12px;font-weight:800;font-size:15px;margin-top:12px;cursor:pointer}
+#nfcPopupView{background:#f4c436;color:#21170d}#nfcPopupContinue{background:#463629;color:#fff;border:1px solid #8c704a}
+
+/* Video-inspired sticky basket: count, action, live total */
+#nfcCartHint{position:fixed;bottom:76px;left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 20px));height:62px;border-radius:16px;padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:2100;background:#ffcf29;color:#20150e;box-shadow:0 6px 24px #000a;font-size:16px}
+#nfcCartHint.nfcVisible{display:flex}#nfcBasketQty{background:#24180f;color:white;min-width:35px;height:35px;display:grid;place-items:center;border-radius:9px}#nfcBasketAmount{white-space:nowrap;font-variant-numeric:tabular-nums}
+#nfcCheckoutFields[hidden],#nfcProceedCheckout[hidden]{display:none!important}
+#nfcProceedCheckout{width:100%;padding:16px;background:#ffcf29;color:#21150e;font-weight:800;border:0;border-radius:13px;margin:14px 0}
+#nfcAddedToast{bottom:155px}
+body.nfcCartOpen #nfcCartHint{display:none}
+@media(max-width:600px){#nfcCartHint{bottom:75px;width:calc(100% - 16px);height:58px;font-size:15px}}
+</style><header><div class="brandMark"><img src="icon-192.png" alt="NFC Chicken Logo" style="width:54px;height:54px;object-fit:contain;display:block"></div><div class="brandText">NFC · NIGHT FOOD CLUB<small>RAWALPINDI · FRESH & DELICIOUS</small></div></header><main><div id="notice" class="card">Connecting to Firebase…</div><div class="row"><button id="menuBtn">Customer Menu</button><button id="adminBtn">Staff / Rider Login</button></div><section id="customer"><div id="homeTop" class="hero"><div class="heroCopy"><div class="eyebrow">WELCOME TO NIGHT FOOD CLUB</div><h1>Hungry? <span>Let’s Eat!</span></h1><p>Fresh burgers, loaded shawarmas & amazing deals, delivered to your doorstep.</p><button type="button" id="heroExplore">Explore Menu ↓</button></div><div class="heroArt" aria-hidden="true">🍔</div></div><div class="sectionHeading"><h2>Explore Categories</h2><small>Made for your cravings</small></div><div class="categoryShowcase"><button class="categoryTile" data-cat-short="Burgers"><span>🍔</span>Burgers</button><button class="categoryTile" data-cat-short="Shawarma"><span>🌯</span>Shawarma</button><button class="categoryTile" data-cat-short="Roll Paratha"><span>🥙</span>Roll Paratha</button><button class="categoryTile" data-cat-short="Deals"><span>🍟</span>Hot Deals</button></div><h1>🍔 Food Menu</h1><p class="muted">Live prices and availability from Firestore. Add items to your cart and submit a COD test order. Delivery fee is currently Rs 0.</p><div id="menuAnchor" class="sectionHeading"><h2>Our Delicious Menu</h2><small>Live prices</small></div><div class="menuTools"><input id="menuSearch" placeholder="Search food, deals..." aria-label="Search menu"><div id="categoryFilters" class="actionRow"></div></div><div id="products">Loading…</div><div class="card orderCard" id="checkoutAnchor"><h2>🛒 Your Basket</h2><div id="cartItems">Cart empty</div><p id="cartTotal"></p><button type="button" id="nfcProceedCheckout">Confirm Basket → Checkout</button><div id="nfcCheckoutFields" hidden><h3>Delivery Details</h3><label>Name <input id="custName" maxlength="80"></label><label>Mobile <input id="custPhone" placeholder="03xxxxxxxxx" maxlength="15"></label><label>Delivery address <input id="custAddress" maxlength="300"></label><label>Instructions (optional) <input id="custNote" maxlength="300"></label><p>Payment: Cash on Delivery · Delivery charges: Rs 0 (temporarily)</p><button id="placeOrder">Place COD Order (Test Mode)</button><p id="orderFeedback"></p></div></div><div class="card orderCard trackingCard" id="trackingAnchor"><h2>📍 My Live Order Tracking</h2><p class="muted">Your order status updates live as the restaurant and rider change it. Keep this browser guest session open to track your orders.</p><div id="customerTracking">Connecting customer tracking…</div></div></section><section id="admin" class="hidden"><h1>🔐 Admin / Rider Sign In</h1><div id="login"><label>Email <input id="email" type="email" autocomplete="username"></label><label>Password <input id="password" type="password" autocomplete="current-password"></label><button id="signIn">Sign in</button></div><div id="riderDashboard" class="hidden"><div class="row"><h2>🛵 My Assigned Deliveries</h2><button id="riderSignOut">Sign out</button></div><p class="muted">Only orders assigned to your rider account appear here. Keep this page open for live updates.</p><div class="card"><label><input type="checkbox" id="riderSound"> Enable rider assignment sound (keep this tab open)</label><button id="riderNotifications">Enable browser alerts</button><small id="riderAlertStatus"></small></div><div id="riderOrders">Loading…</div></div><div id="dashboard" class="hidden"><div class="row"><h2>🍔 NFC Restaurant POS</h2><button id="signOut">Sign out</button></div><div class="navTabs" id="adminTabs"><button data-tab="overview" class="active">📊 Overview</button><button data-tab="live">📦 Live Orders</button><button data-tab="menu">🍔 Menu & Products</button><button data-tab="riders">🛵 Riders</button><button data-tab="reports">📈 Sales Reports</button></div><div id="pane-overview" class="tabPane"><div class="card"><h2>Restaurant Overview</h2><div id="posOverview" class="summaryCards"></div><p class="muted help">Live Firestore totals. Test orders are included; COD value is not verified cash received.</p></div><div class="card"><h3>🔔 Order Alerts</h3><label><input type="checkbox" id="adminSound"> Play sound for new customer orders</label><button id="adminNotifications">Enable browser alerts</button><button id="testAlert">Test sound</button><p class="muted help" id="alertStatus">Alerts work while this page is open. Background push notifications are not enabled.</p></div><div class="card"><h3>Latest Active Orders</h3><div id="posRecent"></div><button data-goto="live">View all live orders</button></div></div><div id="pane-menu" class="tabPane hidden"><p class="muted">Only users explicitly approved in Firestore security rules can edit products.</p><div class="card"><h3>Add / update product</h3><input type="hidden" id="itemId"><label>Name <input id="name"></label><label>Price PKR <input id="price" type="number" min="0"></label><label>Category <select id="category"><option>Deals</option><option>Burgers</option><option>Shawarma</option><option>Roll Paratha</option></select></label><label>Image URL (optional) <input id="image" type="url" placeholder="https://..."></label><label><input type="checkbox" id="available" checked> Available</label><button id="save">Save product</button><button id="clear">Clear</button></div><div class="card"><h3>Import complete NFC menu</h3><p class="muted">Add missing items from the 26-item starter menu. Existing products (including your saved Zinger Burger) will not be overwritten.</p><button id="importMenu">Import Missing Menu Items</button><p id="importStatus" class="muted"></p></div><div id="adminProducts"></div></div><div id="pane-riders" class="tabPane hidden"><div class="card" id="riderApprovalCard"><h3>🛵 Approve Rider (Email/Password)</h3><p class="muted">First create the rider email/password user in Firebase Authentication → Users → Add user. Copy that user’s UID here. Only approved riders can access assigned orders.</p><label>Rider Firebase UID <input id="riderUid" placeholder="Firebase Authentication UID"></label><label>Rider name <input id="riderName" maxlength="80" placeholder="Rider name"></label><button id="approveRider">Approve Rider</button><p id="riderFeedback" class="muted"></p><h4>Approved Riders</h4><div id="riderList">Loading…</div></div></div><div id="pane-reports" class="tabPane hidden"><div class="card"><h2>📊 Sales Dashboard</h2><p class="muted">Pakistan time (PKT). Revenue counts Delivered orders only. Test orders are included; not real revenue.</p><label>Period <select id="reportPeriod"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="all">All loaded orders</option></select></label><div id="salesSummary">Loading orders…</div><button id="downloadSales">Export filtered orders CSV</button><p class="muted" id="reportLimit">Dashboard loads up to 1000 most recent orders; older records may not be included.</p></div></div><div id="pane-live" class="tabPane hidden"><h2>📦 Live Orders</h2><div id="ordersPanel">Sign in to view orders.</div></div></div></section></main><button id="nfcCheckoutBack" type="button">← Continue Shopping</button><div id="nfcAddedToast" role="status" aria-live="polite"></div><div id="nfcAddPopup" class="nfcPopupOverlay" role="dialog" aria-modal="true" aria-labelledby="nfcPopupTitle"><div class="nfcPopupBox"><div class="nfcPopupTick">✓</div><h2 id="nfcPopupTitle">Added to Cart</h2><p id="nfcPopupProduct"></p><p class="nfcPopupHelp">Add more items or review your cart before checkout.</p><button id="nfcPopupView" type="button">🛒 View Cart</button><button id="nfcPopupContinue" type="button">Continue Shopping</button></div></div><button id="nfcCartHint" type="button"><span id="nfcBasketQty">0</span><strong>View Basket</strong><span id="nfcBasketAmount">Rs 0</span></button><section id="nfcOrderSuccess" role="status" aria-live="polite"><div class="nfcSuccessIcon">✅</div><h1>Order Confirmed!</h1><p>Your Cash on Delivery order was received successfully.</p><h2 id="nfcSuccessAmount"></h2><div class="nfcSuccessId" id="nfcSuccessId"></div><button id="nfcTrackOrder" type="button">📍 Track My Order</button><button class="nfcSecondary" id="nfcShopAgain" type="button">🍔 Order More Food</button></section><nav class="bottomNav" aria-label="Customer navigation"><button data-jump="homeTop" class="active"><span>⌂</span>Home</button><button data-jump="menuAnchor"><span>🍔</span>Menu</button><button data-jump="trackingAnchor"><span>🧾</span>Orders</button><button data-jump="checkoutAnchor"><span>🛒</span>Cart</button></nav><script>document.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-jump]").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"})}));document.getElementById("heroExplore").onclick=()=>document.getElementById("menuAnchor").scrollIntoView({behavior:"smooth"});document.querySelectorAll("[data-cat-short]").forEach(b=>b.onclick=()=>{const cat=b.dataset.catShort;const button=document.querySelector("#categoryFilters [data-category=\""+cat+"\"]");button?.click();document.getElementById("menuAnchor").scrollIntoView({behavior:"smooth"})});</script><script>
+(function(){
+ const $=id=>document.getElementById(id);
+ function showCart(){ $('nfcCheckoutFields').hidden=true;$('nfcProceedCheckout').hidden=false;$('nfcOrderSuccess').classList.remove('nfcVisible');$('checkoutAnchor').classList.add('nfcCheckoutScreen');document.body.classList.add('nfcCartOpen');window.scrollTo(0,0);}
+ function closeCart(){ $('checkoutAnchor').classList.remove('nfcCheckoutScreen');document.body.classList.remove('nfcCartOpen');}
+ function track(){closeCart();$('nfcOrderSuccess').classList.remove('nfcVisible');$('trackingAnchor').scrollIntoView({behavior:'smooth',block:'start'});}
+ function menu(){closeCart();$('nfcOrderSuccess').classList.remove('nfcVisible');$('menuAnchor').scrollIntoView({behavior:'smooth',block:'start'});}
+ window.nfcShowCart=showCart;
+ window.nfcCartAdded=function(count,name){
+   closeCart();$('nfcOrderSuccess').classList.remove('nfcVisible');
+   $('nfcCheckoutFields').hidden=true;
+   $('menuAnchor').scrollIntoView({behavior:'smooth',block:'start'});
+   const toast=$('nfcAddedToast');toast.textContent='✓ '+name+' added to basket';toast.classList.add('nfcVisible');
+   clearTimeout(window.nfcToastTimer);window.nfcToastTimer=setTimeout(()=>toast.classList.remove('nfcVisible'),1900);
+ };
+ window.nfcCartUpdated=function(count){
+   const hint=$('nfcCartHint');let total=0;
+   document.querySelectorAll('#cartItems .row').forEach(()=>{});
+   const text=$('cartTotal').textContent||'';
+   const match=text.match(/Total Rs\s*([\d,.]+)/);if(match)total=Number(match[1].replace(/,/g,''));
+   $('nfcBasketQty').textContent=count;
+   $('nfcBasketAmount').textContent='Rs '+total.toLocaleString();
+   hint.classList.toggle('nfcVisible',count>0&&!$('nfcOrderSuccess').classList.contains('nfcVisible'));
+ };
+ $('nfcProceedCheckout').addEventListener('click',()=>{
+   if(Number($('nfcBasketQty').textContent)<1)return;
+   $('nfcCheckoutFields').hidden=false;
+   $('nfcProceedCheckout').hidden=true;
+   $('nfcCheckoutFields').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ function hideAddPopup(){$('nfcAddPopup').classList.remove('nfcVisible')}
+ $('nfcPopupContinue').addEventListener('click',hideAddPopup);
+ $('nfcPopupView').addEventListener('click',()=>{hideAddPopup();showCart()});
+ $('nfcAddPopup').addEventListener('click',e=>{if(e.target.id==='nfcAddPopup')hideAddPopup()});
+ window.nfcOrderConfirmed=function(id,total){closeCart();$('nfcSuccessId').textContent='Order ID: '+id;$('nfcSuccessAmount').textContent='Total: Rs. '+Number(total).toLocaleString();$('nfcOrderSuccess').classList.add('nfcVisible');$('nfcCartHint').classList.remove('nfcVisible');};
+ $('nfcCheckoutBack').addEventListener('click',closeCart);
+ $('nfcCartHint').addEventListener('click',showCart);
+ $('nfcTrackOrder').addEventListener('click',track);
+ $('nfcShopAgain').addEventListener('click',menu);
+ document.querySelectorAll('.bottomNav [data-jump]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.jump==='checkoutAnchor')showCart();else closeCart();}));
+})();
+</script><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,writeBatch,addDoc,updateDoc,query,where,limit,serverTimestamp,getDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const config={apiKey:'AIzaSyAXYtUmyLuG_HUDA7b3L4Cg4m3ZMMeCgpk',authDomain:'nfc-night-food-club.firebaseapp.com',projectId:'nfc-night-food-club',storageBucket:'nfc-night-food-club.firebasestorage.app',messagingSenderId:'738768797110',appId:'1:738768797110:web:571b054f5158d2d7b29517'};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);let products=[],currentUser=null,cart={},ordersUnsub=null,trackingUnsub=null,ridersUnsub=null,roleUnsub=null,orderList=[],riders=[],myRole="",myRiderOrders=[];
+const $=id=>document.getElementById(id),msg=s=>$('notice').textContent=s,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('menuBtn').onclick=()=>{$('customer').classList.remove('hidden');$('admin').classList.add('hidden')};$('adminBtn').onclick=()=>{$('customer').classList.add('hidden');$('admin').classList.remove('hidden')};
+let activeCategory='All';function renderCategoryFilters(){const cats=['All','Deals','Burgers','Shawarma','Roll Paratha'];$('categoryFilters').innerHTML=cats.map(c=>`<button class="${activeCategory===c?'active':''}" data-category="${esc(c)}">${esc(c)}</button>`).join('')};$('categoryFilters').onclick=e=>{const c=e.target.dataset.category;if(c){activeCategory=c;paint()}};$('menuSearch').oninput=()=>paint();
+function paint(){renderCategoryFilters();const search=$('menuSearch').value.trim().toLowerCase();let html=products.filter(x=>x.available&&(activeCategory==='All'||x.category===activeCategory)&&(!search||x.name.toLowerCase().includes(search))).map(p=>`<div class="card menuProduct"><div class="menuTitle"><span class="foodEmoji">${p.image?`<img src="${esc(p.image)}" alt="" loading="lazy">`:({Burgers:'🍔',Shawarma:'🌯','Roll Paratha':'🥙',Deals:'🍟'}[p.category]||'🍽️')}</span><div><b>${esc(p.name)}</b><small>${esc(p.category)}</small></div></div><b class="pill menuPrice">Rs. ${Number(p.price).toLocaleString()}</b><button class="menuAdd" data-add="${esc(p.id)}">Add +</button></div>`).join('');$('products').innerHTML=html||'<div class="card">No live products yet. Admin can add them.</div>';paintCart();$('adminProducts').innerHTML=products.map(p=>`<div class="card row"><div><b>${esc(p.name)}</b> — Rs. ${p.price}<br><small>${esc(p.category)} · ${p.available?'Available':'Hidden'}</small></div><div><button data-edit="${esc(p.id)}">Edit</button><button data-delete="${esc(p.id)}">Delete</button></div></div>`).join('')}
+onSnapshot(collection(db,'products'),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));paint();renderPosOverview();msg('Firebase connected — live menu loaded')},e=>msg('Cannot read products: '+e.message+' (check Firestore rules)'));
+onAuthStateChanged(auth,async u=>{
+ currentUser=u;myRole='';adminAlertInit=false;riderAlertInit=false;knownAdminIds.clear();knownRiderIds.clear();
+ for(const fn of [ordersUnsub,trackingUnsub,ridersUnsub,roleUnsub])if(fn)fn();ordersUnsub=trackingUnsub=ridersUnsub=roleUnsub=null;
+ $('login').classList.toggle('hidden',!!u&&!u.isAnonymous);
+ $('dashboard').classList.add('hidden');$('riderDashboard').classList.add('hidden');
+ if(!u){
+  $("customerTracking").textContent="Connecting customer tracking…";
+  try { await signInAnonymously(auth); }
+  catch(e) { $("customerTracking").textContent="Customer session failed: "+e.message; }
+  return;
+ }
+ if(u.isAnonymous){listenCustomerTracking(u.uid);return;}
+ try{
+  const role=await getDoc(doc(db,'riders',u.uid));
+  if(auth.currentUser?.uid!==u.uid)return;
+  if(role.exists()&&role.data().active===true){
+   myRole='rider';$('riderDashboard').classList.remove('hidden');listenRiderOrders(u.uid);msg('Rider signed in: '+u.email);
+  }else{
+   // Non-rider accounts can sign in, but only approved admins can read orders and manage riders.
+   myRole='admin';$('dashboard').classList.remove('hidden');showAdminTab('overview');listenOrders();listenRiders();msg('Admin signed in: '+u.email+'. Firestore rules enforce admin UID permissions.');
+  }
+ }catch(e){msg('Role check failed: '+e.message)}
+});
+function showAdminTab(tab){for(const name of ['overview','live','menu','riders','reports']){$('pane-'+name).classList.toggle('hidden',name!==tab)}document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}document.getElementById('adminTabs').onclick=e=>{if(e.target.dataset.tab)showAdminTab(e.target.dataset.tab)};document.getElementById('dashboard').addEventListener('click',e=>{if(e.target.dataset.goto)showAdminTab(e.target.dataset.goto)});
+let adminAlertInit=false,riderAlertInit=false,knownAdminIds=new Set(),knownRiderIds=new Set();
+function ping(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(880,ctx.currentTime);osc.frequency.setValueAtTime(1100,ctx.currentTime+.15);gain.gain.setValueAtTime(.12,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.4);osc.onended=()=>ctx.close()}catch(e){console.warn('Audio alert unavailable',e)}}
+function alertUser(title,body,sound){if(sound)ping();if('Notification' in window&&Notification.permission==='granted'&&document.visibilityState==='hidden'){new Notification(title,{body})}}
+async function requestAlerts(){if(!('Notification' in window)){msg('Browser notifications unsupported');return}try{const p=await Notification.requestPermission();msg('Browser notifications: '+p)}catch(e){msg('Notification permission failed: '+e.message)}}
+$('adminNotifications').onclick=requestAlerts;$('riderNotifications').onclick=requestAlerts;$('testAlert').onclick=ping;
+function renderPosOverview(){const delivered=orderList.filter(o=>o.status==='Delivered'),active=orderList.filter(o=>!['Delivered','Rejected'].includes(o.status)),value=delivered.reduce((sum,o)=>sum+(Number(o.total)||0),0);$('posOverview').innerHTML=[['Orders',orderList.length],['Active',active.length],['Delivered',delivered.length],['COD value (test incl.)','Rs '+value.toLocaleString('en-PK')],['Menu items',products.length],['Approved riders',riders.length]].map(([label,val])=>`<div class="card"><b>${esc(val)}</b><br>${esc(label)}</div>`).join('');$('posRecent').innerHTML=active.slice(0,5).map(o=>`<p><span class="statusBadge">${esc(o.status)}</span> #${esc(o.id.slice(0,8))} · Rs ${Number(o.total)||0}</p>`).join('')||'<p>No active orders</p>'}
+$('signIn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('password').value);$('password').value=''}catch(e){msg('Sign in failed: '+e.message)}};
+$('signOut').onclick=()=>signOut(auth);$('riderSignOut').onclick=()=>signOut(auth);$('clear').onclick=()=>{['itemId','name','price','image'].forEach(x=>$(x).value='');$('available').checked=true};
+$('save').onclick=async()=>{let name=$('name').value.trim(),price=Number($('price').value);if(!name||!Number.isFinite(price)||price<0||!$('price').value)return msg('Enter valid name and price');let id=$('itemId').value||crypto.randomUUID();try{await setDoc(doc(db,'products',id),{name,price,category:$('category').value,image:$('image').value.trim(),available:$('available').checked,updatedAt:new Date().toISOString()});$('clear').click();msg('Product saved to Firebase')}catch(e){msg('Save blocked: '+e.message)}};
+$('adminProducts').onclick=async e=>{let id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;let p=products.find(x=>x.id===id);if(!p)return;if(e.target.dataset.edit){$('itemId').value=id;$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('image').value=p.image||'';$('available').checked=p.available}else if(confirm('Delete '+p.name+'?'))try{await deleteDoc(doc(db,'products',id));msg('Product deleted')}catch(err){msg('Delete blocked: '+err.message)}};
+
+const starterMenu=[{"name": "Zinger Burger", "price": 350, "category": "Burgers"}, {"name": "Zinger Burger with Wing", "price": 430, "category": "Burgers"}, {"name": "Zinger Burger with Cheese", "price": 430, "category": "Burgers"}, {"name": "NFC Special Zinger Burger", "price": 499, "category": "Burgers"}, {"name": "Combo Burger", "price": 599, "category": "Burgers"}, {"name": "Double Ducker Zinger", "price": 550, "category": "Burgers"}, {"name": "Medium Shawarma", "price": 150, "category": "Shawarma"}, {"name": "Large Shawarma", "price": 200, "category": "Shawarma"}, {"name": "Cheese Shawarma", "price": 300, "category": "Shawarma"}, {"name": "NFC Special Shawarma", "price": 350, "category": "Shawarma"}, {"name": "Platter Shawarma", "price": 550, "category": "Shawarma"}, {"name": "Zinger Shawarma", "price": 300, "category": "Shawarma"}, {"name": "Zinger Shawarma with Cheese", "price": 350, "category": "Shawarma"}, {"name": "Chicken Tikkah Roll Paratha", "price": 320, "category": "Roll Paratha"}, {"name": "Chicken Tikkah Roll Paratha with Cheese", "price": 400, "category": "Roll Paratha"}, {"name": "Zinger Roll Paratha", "price": 320, "category": "Roll Paratha"}, {"name": "Zinger Roll Paratha with Cheese", "price": 400, "category": "Roll Paratha"}, {"name": "Loaded Zinger Roll", "price": 499, "category": "Roll Paratha"}, {"name": "Jamboo Roll Paratha", "price": 550, "category": "Roll Paratha"}, {"name": "Special Deal", "price": 1750, "category": "Deals"}, {"name": "6 Zinger Burgers", "price": 1699, "category": "Deals"}, {"name": "Make a Deal", "price": 599, "category": "Deals"}, {"name": "Blaster Deal", "price": 1550, "category": "Deals"}, {"name": "Family Deal", "price": 3199, "category": "Deals"}, {"name": "Friendly Deal", "price": 999, "category": "Deals"}, {"name": "Double ma Zaaa", "price": 1599, "category": "Deals"}];
+$('importMenu').onclick=async()=>{
+ if(!currentUser)return msg('Please sign in as an approved admin first.');
+ const existing=new Set(products.map(p=>p.name.trim().toLocaleLowerCase()));
+ const missing=starterMenu.filter(p=>!existing.has(p.name.toLocaleLowerCase()));
+ if(!missing.length){$('importStatus').textContent='All 26 menu items are already present. No changes made.';return;}
+ if(!confirm(`Add ${missing.length} missing products to Firebase? Existing products will remain unchanged.`))return;
+ const button=$('importMenu');button.disabled=true;$('importStatus').textContent='Uploading missing products...';
+ try{
+  const batch=writeBatch(db),stamp=new Date().toISOString();
+  for(const item of missing)batch.set(doc(collection(db,'products')) ,{...item,image:'',available:true,updatedAt:stamp});
+  await batch.commit();
+  $('importStatus').textContent=`Successfully added ${missing.length} products. Existing products preserved.`;
+  msg(`Imported ${missing.length} menu items to Firebase`);
+ }catch(e){$('importStatus').textContent='Import failed: '+e.message;msg('Import blocked: '+e.message);}
+ finally{button.disabled=false;}
+};
+
+// Cart uses live Firestore product data, not cached client prices.
+function paintCart(){let total=0;const rows=[];for(const [id,qty] of Object.entries(cart)){const p=products.find(x=>x.id===id&&x.available);if(!p){delete cart[id];continue;}total+=Number(p.price)*qty;rows.push(`<div class="row"><span>${esc(p.name)} × ${qty}</span><span>Rs ${Number(p.price)*qty} <button data-less="${esc(id)}">−</button><button data-more="${esc(id)}">+</button></span></div>`)}$('cartItems').innerHTML=rows.join('')||'Cart empty';$('cartTotal').textContent=`Food Rs ${total} + Delivery Rs 0 = Total Rs ${total}`;window.nfcCartUpdated?.(Object.values(cart).reduce((sum,n)=>sum+n,0));return total;}
+$('products').addEventListener('click',e=>{const id=e.target.dataset.add;if(!id)return;cart[id]=(cart[id]||0)+1;paintCart();window.nfcCartAdded?.(Object.values(cart).reduce((sum,n)=>sum+n,0),products.find(p=>p.id===id)?.name||"Product")});
+$('cartItems').addEventListener('click',e=>{const id=e.target.dataset.less||e.target.dataset.more;if(!id)return;cart[id]=Math.max(0,(cart[id]||0)+(e.target.dataset.more?1:-1));if(!cart[id])delete cart[id];paintCart()});
+$('placeOrder').onclick=async()=>{
+ const button=$('placeOrder');const name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim(),note=$('custNote').value.trim();
+ if(!name||!/^03[0-9]{9}$/.test(phone)||address.length<10)return $('orderFeedback').textContent='Enter name, valid Pakistan mobile (03xxxxxxxxx) and address (10+ characters).';
+ const items=Object.entries(cart).map(([id,qty])=>{const p=products.find(x=>x.id===id&&x.available);return p?{productId:id,name:p.name,qty,unitPrice:Number(p.price)}:null}).filter(Boolean);
+ if(!items.length||items.length>10||items.some(i=>i.qty>20))return $('orderFeedback').textContent='Cart must contain 1–10 products, up to 20 of each.';
+ button.disabled=true;
+ try{if(!auth.currentUser)await signInAnonymously(auth);if(!auth.currentUser?.isAnonymous)throw Error('Please sign out of admin account and open Customer Menu in a private window to test checkout.');
+ const subtotal=items.reduce((t,i)=>t+i.qty*i.unitPrice,0);
+ const ref=await addDoc(collection(db,'orders'),{customerUid:auth.currentUser.uid,customerName:name,phone,address,note,items,subtotal,deliveryFee:0,total:subtotal,paymentMethod:'COD',status:'New Order',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+ cart={};paintCart();$('orderFeedback').textContent='Test order submitted! Order ID: '+ref.id;window.nfcOrderConfirmed?.(ref.id,subtotal);msg('Test order saved in Firebase.');
+ }catch(e){$('orderFeedback').textContent='Order not submitted: '+e.message}finally{button.disabled=false;}
+};
+const transitions={'New Order':['Accepted','Rejected'],'Accepted':['Ready'],'Ready':['Out for Delivery'],'Out for Delivery':['Delivered']};
+function listenRiders(){ridersUnsub=onSnapshot(collection(db,'riders'),snap=>{
+ riders=snap.docs.map(d=>({uid:d.id,...d.data()})).filter(r=>r.active);
+ $('riderList').innerHTML=riders.map(r=>`<div>${esc(r.name)} — <small>${esc(r.uid)}</small></div>`).join('')||'No riders approved yet.';
+ renderAdminOrders();
+},e=>$('riderList').textContent='Rider list unavailable: '+e.message)}
+$('approveRider').onclick=async()=>{
+ const uid=$('riderUid').value.trim(),name=$('riderName').value.trim();
+ if(!/^[A-Za-z0-9]{15,128}$/.test(uid)||!name||name.length>80)return $('riderFeedback').textContent='Enter valid Firebase Auth UID and rider name.';
+ try{await setDoc(doc(db,'riders',uid),{name,active:true,createdAt:serverTimestamp()});$('riderFeedback').textContent='Rider approved. They can now log in with their Firebase email/password.';$('riderUid').value='';$('riderName').value=''}catch(e){$('riderFeedback').textContent='Approval failed: '+e.message}
+};
+function renderAdminOrders(){
+ $('ordersPanel').innerHTML=orderList.map(o=>{
+ const canAssign=o.status==='Ready' || o.status==='Out for Delivery';
+ const assignment=canAssign?`<label>Assigned rider <select data-rider-select="${esc(o.id)}"><option value="">Unassigned</option>${riders.map(r=>`<option value="${esc(r.uid)}" ${o.riderUid===r.uid?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><button data-assign="${esc(o.id)}">Save Rider Assignment</button>`:'';
+ const actions=(transitions[o.status]||[]).filter(st=>!(st==='Out for Delivery'&&!o.riderUid)).map(st=>`<button data-order="${esc(o.id)}" data-status="${esc(st)}">${esc(st)}</button>`).join('');
+ return `<div class="card"><b>${esc(o.status)} · #${esc(o.id.slice(0,8))}</b><p>${esc(o.customerName)} · ${esc(o.phone)}<br>${esc(o.address)}</p><p>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.qty)).join(', ')}</p><p><b>Rs ${Number(o.total)}</b> · COD</p>${assignment}${actions}</div>`;
+ }).join('')||'No orders yet.';
+}
+function listenOrders(){ordersUnsub=onSnapshot(query(collection(db,'orders'),limit(1000)),snap=>{
+ orderList=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const ids=new Set(orderList.map(o=>o.id));if(adminAlertInit){const incoming=orderList.filter(o=>!knownAdminIds.has(o.id)&&o.status==='New Order');if(incoming.length)alertUser('NFC: New order',incoming.length+' new customer order(s)', $('adminSound').checked)}knownAdminIds=ids;adminAlertInit=true;renderAdminOrders();renderSales();renderPosOverview();
+},e=>$('ordersPanel').textContent='Orders access denied: '+e.message)}
+$('ordersPanel').onclick=async e=>{
+ const assign=e.target.dataset.assign;
+ if(assign){
+  const sel=Array.from($('ordersPanel').querySelectorAll('select[data-rider-select]')).find(x=>x.dataset.riderSelect===assign);
+  const o=orderList.find(x=>x.id===assign);if(!sel||!o)return;
+  if(!sel.value)return msg('Select an approved rider first.');
+  try{await updateDoc(doc(db,'orders',assign),{riderUid:sel.value,updatedAt:serverTimestamp()});msg('Rider assigned to order')}catch(err){msg('Assignment failed: '+err.message)}return;
+ }
+ const id=e.target.dataset.order,st=e.target.dataset.status;if(!id||!st)return;
+ const o=orderList.find(x=>x.id===id);if(!o||!(transitions[o.status]||[]).includes(st))return;
+ if(st==='Out for Delivery'&&!o.riderUid)return msg('Assign a rider first.');
+ try{await updateDoc(doc(db,'orders',id),{status:st,updatedAt:serverTimestamp()});msg('Order status updated')}catch(err){msg('Update failed: '+err.message)}
+};
+function listenRiderOrders(uid){
+ // Firestore query is scoped to the rider UID; security rules disallow reading other riders' orders.
+ ordersUnsub=onSnapshot(query(collection(db,'orders'),where('riderUid','==',uid),limit(100)),snap=>{
+  myRiderOrders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const ids=new Set(myRiderOrders.map(o=>o.id));if(riderAlertInit&&myRiderOrders.some(o=>!knownRiderIds.has(o.id)))alertUser('NFC: Rider assignment','A new delivery was assigned', $('riderSound').checked);knownRiderIds=ids;riderAlertInit=true;
+  $('riderOrders').innerHTML=myRiderOrders.map(o=>`<div class="card"><h3>${esc(o.status)} · #${esc(o.id.slice(0,8))}</h3><p>${esc(o.customerName)} · ${esc(o.phone)}<br>${esc(o.address)}</p><p>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.qty)).join(', ')}</p><p>COD Rs ${Number(o.total)}</p>${o.status==='Ready'?`<button data-rider-order="${esc(o.id)}" data-rider-status="Out for Delivery">Picked Up / Out for Delivery</button>`:''}${o.status==='Out for Delivery'?`<button data-rider-order="${esc(o.id)}" data-rider-status="Delivered">Mark Delivered</button>`:''}</div>`).join('')||'No deliveries assigned yet.';
+ },e=>$('riderOrders').textContent='Rider orders unavailable: '+e.message);
+}
+$('riderOrders').onclick=async e=>{
+ const id=e.target.dataset.riderOrder,st=e.target.dataset.riderStatus;if(!id||!st)return;
+ const o=myRiderOrders.find(x=>x.id===id);if(!o||!((o.status==='Ready'&&st==='Out for Delivery')||(o.status==='Out for Delivery'&&st==='Delivered')))return;
+ try{await updateDoc(doc(db,'orders',id),{status:st,updatedAt:serverTimestamp()});msg('Delivery status updated')}catch(err){msg('Delivery update failed: '+err.message)}
+};
+
+// Customer tracking is scoped to the signed-in anonymous account, not a public order ID.
+function listenCustomerTracking(uid){
+ if(trackingUnsub)trackingUnsub();
+ trackingUnsub=onSnapshot(query(collection(db,'orders'),where('customerUid','==',uid),limit(50)),snap=>{
+  const mine=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const stages=['New Order','Accepted','Ready','Out for Delivery','Delivered'];
+  $('customerTracking').innerHTML=mine.map(o=>{
+   const current=stages.indexOf(o.status);
+   const steps=o.status==='Rejected'?'❌ Order rejected':stages.map((st,i)=>`${i<=current?'🟡':'⚪'} ${esc(st)}`).join(' → ');
+   return `<div class="card"><b>Order #${esc(o.id.slice(0,8))}</b><p><b>${esc(o.status)}</b> · COD Rs ${Number(o.total)||0}</p><p style="line-height:2">${steps}</p><small>${esc(o.items?.map(x=>x.name+' × '+x.qty).join(', ')||'')}</small></div>`;
+  }).join('')||'No orders yet in this guest session.';
+ },e=>$('customerTracking').textContent='Tracking unavailable: '+e.message);
+}
+function pktDate(timestamp){
+ const d=timestamp?.toDate?.();
+ if(!d)return '';
+ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+function reportRows(){
+ const period=$('reportPeriod').value,now=new Date();
+ const today=pktDate({toDate:()=>now});
+ const month=today.slice(0,7);
+ const seven=new Date(now.getTime()-6*86400000);
+ const start=pktDate({toDate:()=>seven});
+ return orderList.filter(o=>{const day=pktDate(o.createdAt);return period==='all'||(day&&(period==='today'?day===today:period==='month'?day.startsWith(month):day>=start&&day<=today));});
+}
+function renderSales(){
+ const rows=reportRows(),delivered=rows.filter(o=>o.status==='Delivered');
+ const revenue=delivered.reduce((n,o)=>n+(Number(o.total)||0),0);
+ const pending=rows.filter(o=>!['Delivered','Rejected'].includes(o.status)).length;
+ const rejected=rows.filter(o=>o.status==='Rejected').length;
+ $('salesSummary').innerHTML=`<div class="row"><div class="card"><b>${rows.length}</b><br>Orders</div><div class="card"><b>${delivered.length}</b><br>Delivered</div><div class="card"><b>Rs ${revenue.toLocaleString('en-PK')}</b><br>Delivered COD value</div><div class="card"><b>${pending}</b><br>Active</div><div class="card"><b>${rejected}</b><br>Rejected</div></div>`;
+ $('reportLimit').textContent=`${orderList.length} latest orders loaded (maximum 1000). Historical totals may be incomplete if more than 1000 orders exist.`;
+}
+$('reportPeriod').onchange=renderSales;
+$('downloadSales').onclick=()=>{
+ const rows=reportRows(),fields=['orderId','datePKT','customerName','phone','status','items','total','riderUid'];
+ const csv=[fields,...rows.map(o=>[o.id,pktDate(o.createdAt),o.customerName,o.phone,o.status,(o.items||[]).map(i=>i.name+' x '+i.qty).join('; '),o.total,o.riderUid||''])].map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='NFC_Sales_'+$('reportPeriod').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn))}</script></html>

@@ -1,0 +1,1 @@
+NFC Cart Flow update: Add + keeps customer on menu and shows confirmation toast plus View Cart count. Customer can add multiple products; Cart button opens checkout. Order confirmation appears only after successful Firebase order. Deploy: firebase deploy --only hosting --project nfc-night-food-club. Test on phone before production.

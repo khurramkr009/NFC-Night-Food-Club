@@ -1,0 +1,1 @@
+Based on supplied 17-second ALBAIK reference: add returns to menu, bottom sticky View Basket with count and live total, basket review, then separate checkout fields. Deploy with firebase deploy --only hosting --project nfc-night-food-club. Test with a fresh guest session before live orders.

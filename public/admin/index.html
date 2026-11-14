@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFC Night Food Club • Firebase</title><style>body{margin:0;background:#17100e;color:white;font:16px system-ui}header{background:#bf1021;padding:18px;font-weight:800}main{max-width:850px;margin:auto;padding:20px}.card{background:#30211c;padding:16px;border-radius:14px;margin:12px 0}button{background:#ffd12c;border:0;padding:11px;border-radius:9px;font-weight:bold;cursor:pointer;margin:3px}input,select{padding:11px;border-radius:8px;border:1px solid #777;background:#241916;color:white;max-width:95%}.muted{color:#c9b8b0}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.pill{color:#ffda5b}.hidden{display:none}label{display:block;margin:9px 0}h1{font-size:25px}small{color:#c9b8b0}
+:root{color-scheme:dark}main{max-width:1120px}header{position:sticky;top:0;z-index:10;box-shadow:0 4px 20px #0005}.card{border:1px solid #ffffff12}button:hover{filter:brightness(1.09)}button:focus-visible{outline:3px solid #fff}.navTabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.navTabs button{background:#49302a;color:#f9eae1}.navTabs button.active{background:#ffd12c;color:#1d140f}.tabPane.hidden{display:none}.summaryCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.summaryCards .card{margin:0}.summaryCards b{font-size:26px;color:#ffdb58}.menuTools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.menuTools input{flex:1;min-width:160px}.menuTools button.active{background:#e69c12}.statusBadge{display:inline-block;padding:5px 10px;border-radius:999px;background:#60452c;color:#ffe69b}.flashNotice{border:2px solid #ffd12c!important;box-shadow:0 0 0 4px #ffd12c22}.help{font-size:13px}.actionRow{display:flex;gap:8px;flex-wrap:wrap}
+</style><header>🟡 NFC — NIGHT FOOD CLUB <small>Rawalpindi</small></header><main><div id="notice" class="card">Connecting to Firebase…</div><div class="row"><button id="menuBtn">Customer Menu</button><button id="adminBtn">Staff / Rider Login</button></div><section id="customer"><h1>🍔 Food Menu</h1><p class="muted">Live prices and availability from Firestore. Add items to your cart and submit a COD test order. Delivery fee is currently Rs 0.</p><div class="menuTools"><input id="menuSearch" placeholder="Search food, deals..." aria-label="Search menu"><div id="categoryFilters" class="actionRow"></div></div><div id="products">Loading…</div><div class="card"><h2>🛒 Your Cart</h2><div id="cartItems">Cart empty</div><p id="cartTotal"></p><label>Name <input id="custName" maxlength="80"></label><label>Mobile <input id="custPhone" placeholder="03xxxxxxxxx" maxlength="15"></label><label>Delivery address <input id="custAddress" maxlength="300"></label><label>Instructions (optional) <input id="custNote" maxlength="300"></label><p>Payment: Cash on Delivery · Delivery charges: Rs 0 (temporarily)</p><button id="placeOrder">Place COD Test Order</button><p id="orderFeedback"></p></div><div class="card"><h2>📍 My Live Order Tracking</h2><p class="muted">Your order status updates live as the restaurant and rider change it. Keep this browser guest session open to track your orders.</p><div id="customerTracking">Connecting customer tracking…</div></div></section><section id="admin" class="hidden"><h1>🔐 Admin / Rider Sign In</h1><div id="login"><label>Email <input id="email" type="email" autocomplete="username"></label><label>Password <input id="password" type="password" autocomplete="current-password"></label><button id="signIn">Sign in</button></div><div id="riderDashboard" class="hidden"><div class="row"><h2>🛵 My Assigned Deliveries</h2><button id="riderSignOut">Sign out</button></div><p class="muted">Only orders assigned to your rider account appear here. Keep this page open for live updates.</p><div class="card"><label><input type="checkbox" id="riderSound"> Enable rider assignment sound (keep this tab open)</label><button id="riderNotifications">Enable browser alerts</button><small id="riderAlertStatus"></small></div><div id="riderOrders">Loading…</div></div><div id="dashboard" class="hidden"><div class="row"><h2>🍔 NFC Restaurant POS</h2><button id="signOut">Sign out</button></div><div class="navTabs" id="adminTabs"><button data-tab="overview" class="active">📊 Overview</button><button data-tab="live">📦 Live Orders</button><button data-tab="menu">🍔 Menu & Products</button><button data-tab="riders">🛵 Riders</button><button data-tab="reports">📈 Sales Reports</button></div><div id="pane-overview" class="tabPane"><div class="card"><h2>Restaurant Overview</h2><div id="posOverview" class="summaryCards"></div><p class="muted help">Live Firestore totals. Test orders are included; COD value is not verified cash received.</p></div><div class="card"><h3>🔔 Order Alerts</h3><label><input type="checkbox" id="adminSound"> Play sound for new customer orders</label><button id="adminNotifications">Enable browser alerts</button><button id="testAlert">Test sound</button><p class="muted help" id="alertStatus">Alerts work while this page is open. Background push notifications are not enabled.</p></div><div class="card"><h3>Latest Active Orders</h3><div id="posRecent"></div><button data-goto="live">View all live orders</button></div></div><div id="pane-menu" class="tabPane hidden"><p class="muted">Only users explicitly approved in Firestore security rules can edit products.</p><div class="card"><h3>Add / update product</h3><input type="hidden" id="itemId"><label>Name <input id="name"></label><label>Price PKR <input id="price" type="number" min="0"></label><label>Category <select id="category"><option>Deals</option><option>Burgers</option><option>Shawarma</option><option>Roll Paratha</option></select></label><label>Image URL (optional) <input id="image" type="url" placeholder="https://..."></label><label><input type="checkbox" id="available" checked> Available</label><button id="save">Save product</button><button id="clear">Clear</button></div><div class="card"><h3>Import complete NFC menu</h3><p class="muted">Add missing items from the 26-item starter menu. Existing products (including your saved Zinger Burger) will not be overwritten.</p><button id="importMenu">Import Missing Menu Items</button><p id="importStatus" class="muted"></p></div><div id="adminProducts"></div></div><div id="pane-riders" class="tabPane hidden"><div class="card" id="riderApprovalCard"><h3>🛵 Approve Rider (Email/Password)</h3><p class="muted">First create the rider email/password user in Firebase Authentication → Users → Add user. Copy that user’s UID here. Only approved riders can access assigned orders.</p><label>Rider Firebase UID <input id="riderUid" placeholder="Firebase Authentication UID"></label><label>Rider name <input id="riderName" maxlength="80" placeholder="Rider name"></label><button id="approveRider">Approve Rider</button><p id="riderFeedback" class="muted"></p><h4>Approved Riders</h4><div id="riderList">Loading…</div></div></div><div id="pane-reports" class="tabPane hidden"><div class="card"><h2>📊 Sales Dashboard</h2><p class="muted">Pakistan time (PKT). Revenue counts Delivered orders only. Test orders are included; not real revenue.</p><label>Period <select id="reportPeriod"><option value="today">Today</option><option value="week">Last 7 days</option><option value="month">This month</option><option value="all">All loaded orders</option></select></label><div id="salesSummary">Loading orders…</div><button id="downloadSales">Export filtered orders CSV</button><p class="muted" id="reportLimit">Dashboard loads up to 1000 most recent orders; older records may not be included.</p></div></div><div id="pane-live" class="tabPane hidden"><h2>📦 Live Orders</h2><div id="ordersPanel">Sign in to view orders.</div></div></div></section></main><script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously,signOut} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,writeBatch,addDoc,updateDoc,query,where,limit,serverTimestamp,getDoc} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+const config={apiKey:'AIzaSyAXYtUmyLuG_HUDA7b3L4Cg4m3ZMMeCgpk',authDomain:'nfc-night-food-club.firebaseapp.com',projectId:'nfc-night-food-club',storageBucket:'nfc-night-food-club.firebasestorage.app',messagingSenderId:'738768797110',appId:'1:738768797110:web:571b054f5158d2d7b29517'};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);let products=[],currentUser=null,cart={},ordersUnsub=null,trackingUnsub=null,ridersUnsub=null,roleUnsub=null,orderList=[],riders=[],myRole="",myRiderOrders=[];
+const $=id=>document.getElementById(id),msg=s=>$('notice').textContent=s,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('menuBtn').onclick=()=>{$('customer').classList.remove('hidden');$('admin').classList.add('hidden')};$('adminBtn').onclick=()=>{$('customer').classList.add('hidden');$('admin').classList.remove('hidden')};
+let activeCategory='All';function renderCategoryFilters(){const cats=['All','Deals','Burgers','Shawarma','Roll Paratha'];$('categoryFilters').innerHTML=cats.map(c=>`<button class="${activeCategory===c?'active':''}" data-category="${esc(c)}">${esc(c)}</button>`).join('')};$('categoryFilters').onclick=e=>{const c=e.target.dataset.category;if(c){activeCategory=c;paint()}};$('menuSearch').oninput=()=>paint();
+function paint(){renderCategoryFilters();const search=$('menuSearch').value.trim().toLowerCase();let html=products.filter(x=>x.available&&(activeCategory==='All'||x.category===activeCategory)&&(!search||x.name.toLowerCase().includes(search))).map(p=>`<div class="card row"><div>${p.image?`<img src="${esc(p.image)}" alt="" style="max-width:75px;max-height:75px">`: '🍔'} <b>${esc(p.name)}</b><br><small>${esc(p.category)}</small></div><b class="pill">Rs. ${Number(p.price).toLocaleString()}</b><button data-add="${esc(p.id)}">Add +</button></div>`).join('');$('products').innerHTML=html||'<div class="card">No live products yet. Admin can add them.</div>';paintCart();$('adminProducts').innerHTML=products.map(p=>`<div class="card row"><div><b>${esc(p.name)}</b> — Rs. ${p.price}<br><small>${esc(p.category)} · ${p.available?'Available':'Hidden'}</small></div><div><button data-edit="${esc(p.id)}">Edit</button><button data-delete="${esc(p.id)}">Delete</button></div></div>`).join('')}
+onSnapshot(collection(db,'products'),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));paint();renderPosOverview();msg('Firebase connected — live menu loaded')},e=>msg('Cannot read products: '+e.message+' (check Firestore rules)'));
+onAuthStateChanged(auth,async u=>{
+ currentUser=u;myRole='';adminAlertInit=false;riderAlertInit=false;knownAdminIds.clear();knownRiderIds.clear();
+ for(const fn of [ordersUnsub,trackingUnsub,ridersUnsub,roleUnsub])if(fn)fn();ordersUnsub=trackingUnsub=ridersUnsub=roleUnsub=null;
+ $('login').classList.toggle('hidden',!!u&&!u.isAnonymous);
+ $('dashboard').classList.add('hidden');$('riderDashboard').classList.add('hidden');
+ if(!u){
+  $("customerTracking").textContent="Connecting customer tracking…";
+  try { await signInAnonymously(auth); }
+  catch(e) { $("customerTracking").textContent="Customer session failed: "+e.message; }
+  return;
+ }
+ if(u.isAnonymous){listenCustomerTracking(u.uid);return;}
+ try{
+  const role=await getDoc(doc(db,'riders',u.uid));
+  if(auth.currentUser?.uid!==u.uid)return;
+  if(role.exists()&&role.data().active===true){
+   myRole='rider';$('riderDashboard').classList.remove('hidden');listenRiderOrders(u.uid);msg('Rider signed in: '+u.email);
+  }else{
+   // Non-rider accounts can sign in, but only approved admins can read orders and manage riders.
+   myRole='admin';$('dashboard').classList.remove('hidden');showAdminTab('overview');listenOrders();listenRiders();msg('Admin signed in: '+u.email+'. Firestore rules enforce admin UID permissions.');
+  }
+ }catch(e){msg('Role check failed: '+e.message)}
+});
+function showAdminTab(tab){for(const name of ['overview','live','menu','riders','reports']){$('pane-'+name).classList.toggle('hidden',name!==tab)}document.querySelectorAll('#adminTabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}document.getElementById('adminTabs').onclick=e=>{if(e.target.dataset.tab)showAdminTab(e.target.dataset.tab)};document.getElementById('dashboard').addEventListener('click',e=>{if(e.target.dataset.goto)showAdminTab(e.target.dataset.goto)});
+let adminAlertInit=false,riderAlertInit=false,knownAdminIds=new Set(),knownRiderIds=new Set();
+function ping(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(880,ctx.currentTime);osc.frequency.setValueAtTime(1100,ctx.currentTime+.15);gain.gain.setValueAtTime(.12,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.4);osc.onended=()=>ctx.close()}catch(e){console.warn('Audio alert unavailable',e)}}
+function alertUser(title,body,sound){if(sound)ping();if('Notification' in window&&Notification.permission==='granted'&&document.visibilityState==='hidden'){new Notification(title,{body})}}
+async function requestAlerts(){if(!('Notification' in window)){msg('Browser notifications unsupported');return}try{const p=await Notification.requestPermission();msg('Browser notifications: '+p)}catch(e){msg('Notification permission failed: '+e.message)}}
+$('adminNotifications').onclick=requestAlerts;$('riderNotifications').onclick=requestAlerts;$('testAlert').onclick=ping;
+function renderPosOverview(){const delivered=orderList.filter(o=>o.status==='Delivered'),active=orderList.filter(o=>!['Delivered','Rejected'].includes(o.status)),value=delivered.reduce((sum,o)=>sum+(Number(o.total)||0),0);$('posOverview').innerHTML=[['Orders',orderList.length],['Active',active.length],['Delivered',delivered.length],['COD value (test incl.)','Rs '+value.toLocaleString('en-PK')],['Menu items',products.length],['Approved riders',riders.length]].map(([label,val])=>`<div class="card"><b>${esc(val)}</b><br>${esc(label)}</div>`).join('');$('posRecent').innerHTML=active.slice(0,5).map(o=>`<p><span class="statusBadge">${esc(o.status)}</span> #${esc(o.id.slice(0,8))} · Rs ${Number(o.total)||0}</p>`).join('')||'<p>No active orders</p>'}
+$('signIn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,$('email').value,$('password').value);$('password').value=''}catch(e){msg('Sign in failed: '+e.message)}};
+$('signOut').onclick=()=>signOut(auth);$('riderSignOut').onclick=()=>signOut(auth);$('clear').onclick=()=>{['itemId','name','price','image'].forEach(x=>$(x).value='');$('available').checked=true};
+$('save').onclick=async()=>{let name=$('name').value.trim(),price=Number($('price').value);if(!name||!Number.isFinite(price)||price<0||!$('price').value)return msg('Enter valid name and price');let id=$('itemId').value||crypto.randomUUID();try{await setDoc(doc(db,'products',id),{name,price,category:$('category').value,image:$('image').value.trim(),available:$('available').checked,updatedAt:new Date().toISOString()});$('clear').click();msg('Product saved to Firebase')}catch(e){msg('Save blocked: '+e.message)}};
+$('adminProducts').onclick=async e=>{let id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;let p=products.find(x=>x.id===id);if(!p)return;if(e.target.dataset.edit){$('itemId').value=id;$('name').value=p.name;$('price').value=p.price;$('category').value=p.category;$('image').value=p.image||'';$('available').checked=p.available}else if(confirm('Delete '+p.name+'?'))try{await deleteDoc(doc(db,'products',id));msg('Product deleted')}catch(err){msg('Delete blocked: '+err.message)}};
+
+const starterMenu=[{"name": "Zinger Burger", "price": 350, "category": "Burgers"}, {"name": "Zinger Burger with Wing", "price": 430, "category": "Burgers"}, {"name": "Zinger Burger with Cheese", "price": 430, "category": "Burgers"}, {"name": "NFC Special Zinger Burger", "price": 499, "category": "Burgers"}, {"name": "Combo Burger", "price": 599, "category": "Burgers"}, {"name": "Double Ducker Zinger", "price": 550, "category": "Burgers"}, {"name": "Medium Shawarma", "price": 150, "category": "Shawarma"}, {"name": "Large Shawarma", "price": 200, "category": "Shawarma"}, {"name": "Cheese Shawarma", "price": 300, "category": "Shawarma"}, {"name": "NFC Special Shawarma", "price": 350, "category": "Shawarma"}, {"name": "Platter Shawarma", "price": 550, "category": "Shawarma"}, {"name": "Zinger Shawarma", "price": 300, "category": "Shawarma"}, {"name": "Zinger Shawarma with Cheese", "price": 350, "category": "Shawarma"}, {"name": "Chicken Tikkah Roll Paratha", "price": 320, "category": "Roll Paratha"}, {"name": "Chicken Tikkah Roll Paratha with Cheese", "price": 400, "category": "Roll Paratha"}, {"name": "Zinger Roll Paratha", "price": 320, "category": "Roll Paratha"}, {"name": "Zinger Roll Paratha with Cheese", "price": 400, "category": "Roll Paratha"}, {"name": "Loaded Zinger Roll", "price": 499, "category": "Roll Paratha"}, {"name": "Jamboo Roll Paratha", "price": 550, "category": "Roll Paratha"}, {"name": "Special Deal", "price": 1750, "category": "Deals"}, {"name": "6 Zinger Burgers", "price": 1699, "category": "Deals"}, {"name": "Make a Deal", "price": 599, "category": "Deals"}, {"name": "Blaster Deal", "price": 1550, "category": "Deals"}, {"name": "Family Deal", "price": 3199, "category": "Deals"}, {"name": "Friendly Deal", "price": 999, "category": "Deals"}, {"name": "Double ma Zaaa", "price": 1599, "category": "Deals"}];
+$('importMenu').onclick=async()=>{
+ if(!currentUser)return msg('Please sign in as an approved admin first.');
+ const existing=new Set(products.map(p=>p.name.trim().toLocaleLowerCase()));
+ const missing=starterMenu.filter(p=>!existing.has(p.name.toLocaleLowerCase()));
+ if(!missing.length){$('importStatus').textContent='All 26 menu items are already present. No changes made.';return;}
+ if(!confirm(`Add ${missing.length} missing products to Firebase? Existing products will remain unchanged.`))return;
+ const button=$('importMenu');button.disabled=true;$('importStatus').textContent='Uploading missing products...';
+ try{
+  const batch=writeBatch(db),stamp=new Date().toISOString();
+  for(const item of missing)batch.set(doc(collection(db,'products')) ,{...item,image:'',available:true,updatedAt:stamp});
+  await batch.commit();
+  $('importStatus').textContent=`Successfully added ${missing.length} products. Existing products preserved.`;
+  msg(`Imported ${missing.length} menu items to Firebase`);
+ }catch(e){$('importStatus').textContent='Import failed: '+e.message;msg('Import blocked: '+e.message);}
+ finally{button.disabled=false;}
+};
+
+// Cart uses live Firestore product data, not cached client prices.
+function paintCart(){let total=0;const rows=[];for(const [id,qty] of Object.entries(cart)){const p=products.find(x=>x.id===id&&x.available);if(!p){delete cart[id];continue;}total+=Number(p.price)*qty;rows.push(`<div class="row"><span>${esc(p.name)} × ${qty}</span><span>Rs ${Number(p.price)*qty} <button data-less="${esc(id)}">−</button><button data-more="${esc(id)}">+</button></span></div>`)}$('cartItems').innerHTML=rows.join('')||'Cart empty';$('cartTotal').textContent=`Food Rs ${total} + Delivery Rs 0 = Total Rs ${total}`;return total;}
+$('products').addEventListener('click',e=>{const id=e.target.dataset.add;if(!id)return;cart[id]=(cart[id]||0)+1;paintCart()});
+$('cartItems').addEventListener('click',e=>{const id=e.target.dataset.less||e.target.dataset.more;if(!id)return;cart[id]=Math.max(0,(cart[id]||0)+(e.target.dataset.more?1:-1));if(!cart[id])delete cart[id];paintCart()});
+$('placeOrder').onclick=async()=>{
+ const button=$('placeOrder');const name=$('custName').value.trim(),phone=$('custPhone').value.trim(),address=$('custAddress').value.trim(),note=$('custNote').value.trim();
+ if(!name||!/^03[0-9]{9}$/.test(phone)||address.length<10)return $('orderFeedback').textContent='Enter name, valid Pakistan mobile (03xxxxxxxxx) and address (10+ characters).';
+ const items=Object.entries(cart).map(([id,qty])=>{const p=products.find(x=>x.id===id&&x.available);return p?{productId:id,name:p.name,qty,unitPrice:Number(p.price)}:null}).filter(Boolean);
+ if(!items.length||items.length>10||items.some(i=>i.qty>20))return $('orderFeedback').textContent='Cart must contain 1–10 products, up to 20 of each.';
+ button.disabled=true;
+ try{if(!auth.currentUser)await signInAnonymously(auth);if(!auth.currentUser?.isAnonymous)throw Error('Please sign out of admin account and open Customer Menu in a private window to test checkout.');
+ const subtotal=items.reduce((t,i)=>t+i.qty*i.unitPrice,0);
+ const ref=await addDoc(collection(db,'orders'),{customerUid:auth.currentUser.uid,customerName:name,phone,address,note,items,subtotal,deliveryFee:0,total:subtotal,paymentMethod:'COD',status:'New Order',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+ cart={};paintCart();$('orderFeedback').textContent='Test order submitted! Order ID: '+ref.id;msg('Test order saved in Firebase.');
+ }catch(e){$('orderFeedback').textContent='Order not submitted: '+e.message}finally{button.disabled=false;}
+};
+const transitions={'New Order':['Accepted','Rejected'],'Accepted':['Ready'],'Ready':['Out for Delivery'],'Out for Delivery':['Delivered']};
+function listenRiders(){ridersUnsub=onSnapshot(collection(db,'riders'),snap=>{
+ riders=snap.docs.map(d=>({uid:d.id,...d.data()})).filter(r=>r.active);
+ $('riderList').innerHTML=riders.map(r=>`<div>${esc(r.name)} — <small>${esc(r.uid)}</small></div>`).join('')||'No riders approved yet.';
+ renderAdminOrders();
+},e=>$('riderList').textContent='Rider list unavailable: '+e.message)}
+$('approveRider').onclick=async()=>{
+ const uid=$('riderUid').value.trim(),name=$('riderName').value.trim();
+ if(!/^[A-Za-z0-9]{15,128}$/.test(uid)||!name||name.length>80)return $('riderFeedback').textContent='Enter valid Firebase Auth UID and rider name.';
+ try{await setDoc(doc(db,'riders',uid),{name,active:true,createdAt:serverTimestamp()});$('riderFeedback').textContent='Rider approved. They can now log in with their Firebase email/password.';$('riderUid').value='';$('riderName').value=''}catch(e){$('riderFeedback').textContent='Approval failed: '+e.message}
+};
+function renderAdminOrders(){
+ $('ordersPanel').innerHTML=orderList.map(o=>{
+ const canAssign=o.status==='Ready' || o.status==='Out for Delivery';
+ const assignment=canAssign?`<label>Assigned rider <select data-rider-select="${esc(o.id)}"><option value="">Unassigned</option>${riders.map(r=>`<option value="${esc(r.uid)}" ${o.riderUid===r.uid?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label><button data-assign="${esc(o.id)}">Save Rider Assignment</button>`:'';
+ const actions=(transitions[o.status]||[]).filter(st=>!(st==='Out for Delivery'&&!o.riderUid)).map(st=>`<button data-order="${esc(o.id)}" data-status="${esc(st)}">${esc(st)}</button>`).join('');
+ return `<div class="card"><b>${esc(o.status)} · #${esc(o.id.slice(0,8))}</b><p>${esc(o.customerName)} · ${esc(o.phone)}<br>${esc(o.address)}</p><p>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.qty)).join(', ')}</p><p><b>Rs ${Number(o.total)}</b> · COD</p>${assignment}${actions}</div>`;
+ }).join('')||'No orders yet.';
+}
+function listenOrders(){ordersUnsub=onSnapshot(query(collection(db,'orders'),limit(1000)),snap=>{
+ orderList=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const ids=new Set(orderList.map(o=>o.id));if(adminAlertInit){const incoming=orderList.filter(o=>!knownAdminIds.has(o.id)&&o.status==='New Order');if(incoming.length)alertUser('NFC: New order',incoming.length+' new customer order(s)', $('adminSound').checked)}knownAdminIds=ids;adminAlertInit=true;renderAdminOrders();renderSales();renderPosOverview();
+},e=>$('ordersPanel').textContent='Orders access denied: '+e.message)}
+$('ordersPanel').onclick=async e=>{
+ const assign=e.target.dataset.assign;
+ if(assign){
+  const sel=Array.from($('ordersPanel').querySelectorAll('select[data-rider-select]')).find(x=>x.dataset.riderSelect===assign);
+  const o=orderList.find(x=>x.id===assign);if(!sel||!o)return;
+  if(!sel.value)return msg('Select an approved rider first.');
+  try{await updateDoc(doc(db,'orders',assign),{riderUid:sel.value,updatedAt:serverTimestamp()});msg('Rider assigned to order')}catch(err){msg('Assignment failed: '+err.message)}return;
+ }
+ const id=e.target.dataset.order,st=e.target.dataset.status;if(!id||!st)return;
+ const o=orderList.find(x=>x.id===id);if(!o||!(transitions[o.status]||[]).includes(st))return;
+ if(st==='Out for Delivery'&&!o.riderUid)return msg('Assign a rider first.');
+ try{await updateDoc(doc(db,'orders',id),{status:st,updatedAt:serverTimestamp()});msg('Order status updated')}catch(err){msg('Update failed: '+err.message)}
+};
+function listenRiderOrders(uid){
+ // Firestore query is scoped to the rider UID; security rules disallow reading other riders' orders.
+ ordersUnsub=onSnapshot(query(collection(db,'orders'),where('riderUid','==',uid),limit(100)),snap=>{
+  myRiderOrders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const ids=new Set(myRiderOrders.map(o=>o.id));if(riderAlertInit&&myRiderOrders.some(o=>!knownRiderIds.has(o.id)))alertUser('NFC: Rider assignment','A new delivery was assigned', $('riderSound').checked);knownRiderIds=ids;riderAlertInit=true;
+  $('riderOrders').innerHTML=myRiderOrders.map(o=>`<div class="card"><h3>${esc(o.status)} · #${esc(o.id.slice(0,8))}</h3><p>${esc(o.customerName)} · ${esc(o.phone)}<br>${esc(o.address)}</p><p>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.qty)).join(', ')}</p><p>COD Rs ${Number(o.total)}</p>${o.status==='Ready'?`<button data-rider-order="${esc(o.id)}" data-rider-status="Out for Delivery">Picked Up / Out for Delivery</button>`:''}${o.status==='Out for Delivery'?`<button data-rider-order="${esc(o.id)}" data-rider-status="Delivered">Mark Delivered</button>`:''}</div>`).join('')||'No deliveries assigned yet.';
+ },e=>$('riderOrders').textContent='Rider orders unavailable: '+e.message);
+}
+$('riderOrders').onclick=async e=>{
+ const id=e.target.dataset.riderOrder,st=e.target.dataset.riderStatus;if(!id||!st)return;
+ const o=myRiderOrders.find(x=>x.id===id);if(!o||!((o.status==='Ready'&&st==='Out for Delivery')||(o.status==='Out for Delivery'&&st==='Delivered')))return;
+ try{await updateDoc(doc(db,'orders',id),{status:st,updatedAt:serverTimestamp()});msg('Delivery status updated')}catch(err){msg('Delivery update failed: '+err.message)}
+};
+
+// Customer tracking is scoped to the signed-in anonymous account, not a public order ID.
+function listenCustomerTracking(uid){
+ if(trackingUnsub)trackingUnsub();
+ trackingUnsub=onSnapshot(query(collection(db,'orders'),where('customerUid','==',uid),limit(50)),snap=>{
+  const mine=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const stages=['New Order','Accepted','Ready','Out for Delivery','Delivered'];
+  $('customerTracking').innerHTML=mine.map(o=>{
+   const current=stages.indexOf(o.status);
+   const steps=o.status==='Rejected'?'❌ Order rejected':stages.map((st,i)=>`${i<=current?'🟡':'⚪'} ${esc(st)}`).join(' → ');
+   return `<div class="card"><b>Order #${esc(o.id.slice(0,8))}</b><p><b>${esc(o.status)}</b> · COD Rs ${Number(o.total)||0}</p><p style="line-height:2">${steps}</p><small>${esc(o.items?.map(x=>x.name+' × '+x.qty).join(', ')||'')}</small></div>`;
+  }).join('')||'No orders yet in this guest session.';
+ },e=>$('customerTracking').textContent='Tracking unavailable: '+e.message);
+}
+function pktDate(timestamp){
+ const d=timestamp?.toDate?.();
+ if(!d)return '';
+ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+}
+function reportRows(){
+ const period=$('reportPeriod').value,now=new Date();
+ const today=pktDate({toDate:()=>now});
+ const month=today.slice(0,7);
+ const seven=new Date(now.getTime()-6*86400000);
+ const start=pktDate({toDate:()=>seven});
+ return orderList.filter(o=>{const day=pktDate(o.createdAt);return period==='all'||(day&&(period==='today'?day===today:period==='month'?day.startsWith(month):day>=start&&day<=today));});
+}
+function renderSales(){
+ const rows=reportRows(),delivered=rows.filter(o=>o.status==='Delivered');
+ const revenue=delivered.reduce((n,o)=>n+(Number(o.total)||0),0);
+ const pending=rows.filter(o=>!['Delivered','Rejected'].includes(o.status)).length;
+ const rejected=rows.filter(o=>o.status==='Rejected').length;
+ $('salesSummary').innerHTML=`<div class="row"><div class="card"><b>${rows.length}</b><br>Orders</div><div class="card"><b>${delivered.length}</b><br>Delivered</div><div class="card"><b>Rs ${revenue.toLocaleString('en-PK')}</b><br>Delivered COD value</div><div class="card"><b>${pending}</b><br>Active</div><div class="card"><b>${rejected}</b><br>Rejected</div></div>`;
+ $('reportLimit').textContent=`${orderList.length} latest orders loaded (maximum 1000). Historical totals may be incomplete if more than 1000 orders exist.`;
+}
+$('reportPeriod').onchange=renderSales;
+$('downloadSales').onclick=()=>{
+ const rows=reportRows(),fields=['orderId','datePKT','customerName','phone','status','items','total','riderUid'];
+ const csv=[fields,...rows.map(o=>[o.id,pktDate(o.createdAt),o.customerName,o.phone,o.status,(o.items||[]).map(i=>i.name+' x '+i.qty).join('; '),o.total,o.riderUid||''])].map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='NFC_Sales_'+$('reportPeriod').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script></html>
